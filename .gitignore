@@ -1,8 +1,17 @@
 # Generated artifacts
+*.pyc
 .DS_Store
 __pycache__/
-*.pyc
-.env
 
-# Project guidance
+# Project guidance stub (keep this private)
 AGENTS.md
+
+# Idle env leftovers
+.env
+.python-version
+venv/
+python-env/
+
+# Editor crumbs
+.vscode/
+.idea/
