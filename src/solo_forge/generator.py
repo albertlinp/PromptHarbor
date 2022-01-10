@@ -37,6 +37,30 @@ NEXT_STEPS = [
     "break the backlog into tiny tickets",
 ]
 
+THEMES = [
+    "maintenance sprint",
+    "new feature experiment",
+    "cleanup weekend",
+    "research playtime",
+    "demo polish",
+]
+
+LESSONS = [
+    "units need better isolation in the branch harness",
+    "bookkeeping docs are the only way to track sporadic bursts",
+    "a short timebox keeps experiments from spiraling",
+    "logging the blockers helps pivot faster",
+    "swapping a test double saved a full afternoon",
+]
+
+HIGHLIGHTS = [
+    "shipped a reusable status blurb",
+    "cracked the git hooks for personal logs",
+    "captured a clean screen recording of the flow",
+    "handed off notes to myself for the next weekend sprint",
+    "toyed with new idea for project prompts",
+]
+
 @dataclass(frozen=True)
 class ProjectUpdate:
     mood: str
