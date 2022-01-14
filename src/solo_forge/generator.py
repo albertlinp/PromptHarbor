@@ -63,10 +63,13 @@ HIGHLIGHTS = [
 
 @dataclass(frozen=True)
 class ProjectUpdate:
+    theme: str
     mood: str
     pillar: str
     blockers: List[str]
     next_steps: List[str]
+    lesson: str
+    highlight: str
 
 
 def _random_choices(source: Iterable[str], limit: int) -> List[str]:
@@ -75,17 +78,32 @@ def _random_choices(source: Iterable[str], limit: int) -> List[str]:
     return pool[:limit]
 
 
-def fresh_update(mood: str | None = None, seed: int | None = None) -> ProjectUpdate:
+def _random_choice(source: Iterable[str]) -> str:
+    pool = list(source)
+    return random.choice(pool)
+
+
+def fresh_update(
+    theme: str | None = None,
+    mood: str | None = None,
+    seed: int | None = None,
+) -> ProjectUpdate:
     """Create a miniature update for solo work."""
     if mood and mood not in MOODS:
         raise ValueError(f"Unknown mood: {mood}")
+    if theme and theme not in THEMES:
+        raise ValueError(f"Unknown theme: {theme}")
     if seed is not None:
         random.seed(seed)
     chosen_mood = mood or random.choice(MOODS)
+    chosen_theme = theme or random.choice(THEMES)
     pillar = random.choice(PROJECT_PILLARS)
     return ProjectUpdate(
+        theme=chosen_theme,
         mood=chosen_mood,
         pillar=pillar,
         blockers=_random_choices(BLOCKERS, 2),
         next_steps=_random_choices(NEXT_STEPS, 2),
+        lesson=_random_choice(LESSONS),
+        highlight=_random_choice(HIGHLIGHTS),
     )
