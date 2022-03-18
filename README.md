@@ -42,6 +42,11 @@ python -m solo_forge.harbor note --theme "research playtime"
 
 SoloForge Journal is purposely simple: every tweak is a short solo burst that adds a visible improvement. That means running `note` after each experiment, copying the output into a working log, and letting the printout double as release notes. Whenever a pattern crystallizes (new theme, highlight, or blocker), it gets codified back in `src/solo_forge` so the CLI keeps evolving.
 
+## Samples
+
+- `examples/latest_note.md` keeps a pinned copy of a note, so future tweaks can be checked against a known output.
+- `scripts/generate_sample.py` shows how the CLI can seed a stable recap and persist it, which makes the generator easier to inspect without running the whole suite.
+
 ## Culture
 
 This repo is intentionally light—no heavy orchestration, just a personal log generator for nights and weekends. Keep tweaks small, keep the tone human.
